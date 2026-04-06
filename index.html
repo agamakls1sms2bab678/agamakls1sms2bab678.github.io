@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran PAI Kelas 1</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f0f9ff; /* Biru Sangat Muda */
+            color: #1e293b; /* Slate 800 */
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        /* Tema Warna Cerah */
+        .text-primary { color: #2563eb; } /* Biru Cerah */
+        .text-accent { color: #eab308; } /* Kuning Cerah */
+        .bg-primary { background-color: #facc15; } /* Kuning Cerah */
+        .bg-panel { background-color: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border: 2px solid #bae6fd; }
+
+        /* Animasi Background Lingkaran Besar & Kecil (Kuning & Biru) */
+        .animated-background {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -1; overflow: hidden; background-color: #f0f9ff;
+        }
+        .bg-circle {
+            position: absolute; border-radius: 50%; opacity: 0.6; filter: blur(60px);
+            animation: floatBg 20s infinite alternate ease-in-out;
+        }
+        .circle-1 { width: 500px; height: 500px; background: #fde047; top: -150px; left: -100px; animation-duration: 18s; } /* Kuning */
+        .circle-2 { width: 450px; height: 450px; background: #93c5fd; bottom: -100px; right: -50px; animation-duration: 25s; } /* Biru */
+        .circle-3 { width: 250px; height: 250px; background: #fef08a; top: 40%; left: 40%; animation-duration: 22s; } /* Kuning */
+        .circle-4 { width: 300px; height: 300px; background: #60a5fa; bottom: 20%; left: 10%; animation-duration: 19s; } /* Biru */
+
+        @keyframes floatBg {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(50px, 70px) scale(1.15); }
+        }
+
+        /* Rectangular Card Hover Effects (Warna-warni Fill) */
+        .card-menu {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .card-menu:hover {
+            transform: translateY(-8px) scale(1.02);
+        }
+        .card-blue {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            border: 2px solid #60a5fa;
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.3);
+            color: white;
+        }
+        .card-blue:hover { box-shadow: 0 15px 40px rgba(37, 99, 235, 0.5); }
+
+        .card-yellow {
+            background: linear-gradient(135deg, #fde047 0%, #eab308 100%);
+            border: 2px solid #fef08a;
+            box-shadow: 0 10px 30px rgba(234, 179, 8, 0.3);
+            color: #451a03;
+        }
+        .card-yellow:hover { box-shadow: 0 15px 40px rgba(234, 179, 8, 0.5); }
+
+        /* Input Styling Terang */
+        .input-light {
+            background-color: white; border: 2px solid #bfdbfe; color: #1e293b; transition: all 0.3s ease;
+        }
+        .input-light:focus {
+            border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2); outline: none;
+        }
+
+        /* Snake Game Background Tanah/Coklat */
+        .dirt-bg {
+            background-color: #b45309; /* Coklat dasar */
+            background-image: 
+                linear-gradient(45deg, #92400e 25%, transparent 25%, transparent 75%, #92400e 75%, #92400e),
+                linear-gradient(45deg, #92400e 25%, transparent 25%, transparent 75%, #92400e 75%, #92400e);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+
+        /* Slide Animasi */
+        @keyframes slideInUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .animate-slide-up { animation: slideInUp 0.4s ease-out forwards; }
+
+        .hidden-screen { display: none !important; }
+        
+        /* Matikan seleksi teks di tombol arah agar tidak biru saat ditekan */
+        .no-select { user-select: none; -webkit-user-select: none; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center relative">
+
+    <!-- Animasi Lingkaran Background -->
+    <div class="animated-background">
+        <div class="bg-circle circle-1"></div>
+        <div class="bg-circle circle-2"></div>
+        <div class="bg-circle circle-3"></div>
+        <div class="bg-circle circle-4"></div>
+    </div>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <div class="flex-1 w-full flex flex-col items-center p-4 md:p-8 z-10">
+        
+        <!-- HEADER GLOBAL -->
+        <div class="w-full max-w-5xl flex justify-between items-center mb-8 border-b-2 border-blue-200 pb-4">
+            <div>
+                <h1 class="text-3xl font-extrabold tracking-tight text-blue-800">PAI <span class="text-accent drop-shadow-sm">E-Learning</span></h1>
+                <p class="text-blue-600 font-bold text-sm mt-1">Kelas 1 SD - Semester 2 (Bab 6, 7 & 8)</p>
+            </div>
+            <div class="hidden md:block bg-yellow-100 text-yellow-800 px-4 py-2 rounded-xl font-bold border border-yellow-300 shadow-sm">
+                Media Pembelajaran Interaktif
+            </div>
+        </div>
+
+        <!-- MAIN MENU -->
+        <div id="screen-home" class="w-full max-w-4xl mt-4">
+            <h2 class="text-4xl font-extrabold mb-2 text-slate-800">Selamat Datang,</h2>
+            <p class="text-slate-600 mb-10 text-lg font-medium">Silakan pilih menu aktivitas pembelajaran di bawah ini.</p>
+            
+            <!-- Grid dengan 2 kolom yang dipaksa sejajar kiri-kanan -->
+            <div class="grid grid-cols-2 gap-4 md:gap-8">
+                
+                <!-- Kartu Biru (Materi) -->
+                <div onclick="showScreen('screen-materi')" class="card-menu card-blue p-6 md:p-10 rounded-3xl cursor-pointer">
+                    <div class="mb-6 bg-white/20 w-16 h-16 md:w-20 md:h-20 flex items-center justify-center rounded-2xl shadow-inner">
+                        <svg class="w-8 h-8 md:w-10 md:h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                    </div>
+                    <h3 class="text-xl md:text-3xl font-extrabold mb-2">Materi Pembelajaran</h3>
+                    <p class="text-blue-100 text-sm md:text-lg">Baca dan pahami ringkasan materi Bab 6, 7, dan 8.</p>
+                </div>
+
+                <!-- Kartu Kuning (Kuis) -->
+                <div onclick="showScreen('screen-pilih-bab')" class="card-menu card-yellow p-6 md:p-10 rounded-3xl cursor-pointer">
+                    <div class="mb-6 bg-yellow-600/10 w-16 h-16 md:w-20 md:h-20 flex items-center justify-center rounded-2xl shadow-inner">
+                        <svg class="w-8 h-8 md:w-10 md:h-10 text-yellow-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5"></path></svg>
+                    </div>
+                    <h3 class="text-xl md:text-3xl font-extrabold mb-2">Kuis Interaktif</h3>
+                    <p class="text-yellow-900 text-sm md:text-lg">Uji pemahamanmu dengan game ulat seru.</p>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- MATERI SCREEN -->
+        <div id="screen-materi" class="w-full max-w-5xl bg-panel rounded-3xl p-6 md:p-10 hidden-screen shadow-2xl">
+            <div class="flex justify-between items-center mb-8 border-b-2 border-blue-100 pb-4">
+                <h2 class="text-3xl font-extrabold text-blue-700">Materi Pembelajaran</h2>
+                <button onclick="showScreen('screen-home')" class="bg-yellow-400 hover:bg-yellow-500 text-yellow-900 font-bold py-2 px-4 md:py-3 md:px-6 rounded-xl border-2 border-yellow-500 shadow-md transition flex items-center gap-2 transform hover:-translate-y-1">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                    Kembali
+                </button>
+            </div>
+
+            <div class="space-y-10">
+
+                <!-- ======================== MATERI BAB 6 ======================== -->
+                <div class="bg-blue-50 p-6 md:p-10 rounded-2xl border-l-8 border-blue-500 shadow-sm">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="text-4xl">📖</span>
+                        <h3 class="text-2xl md:text-3xl font-extrabold text-blue-800">Bab 6: Al-Qur'an Pedoman Hidupku</h3>
+                    </div>
+
+                    <!-- Pembuka -->
+                    <div class="bg-white border-2 border-blue-200 rounded-xl p-5 mb-6 shadow-sm">
+                        <p class="text-slate-700 text-lg leading-relaxed">
+                            <b class="text-blue-700">Al-Qur'an adalah kitab suci umat Islam</b> yang diturunkan Allah SWT kepada Nabi Muhammad saw melalui Malaikat Jibril.
+                            Al-Qur'an menjadi <b>pedoman hidup</b> (petunjuk) bagi seluruh umat manusia. Orang yang rajin membaca Al-Qur'an akan mendapat pahala yang sangat besar dari Allah SWT.
+                        </p>
+                    </div>
+
+                    <!-- Sub: Huruf Hijaiah -->
+                    <div class="mb-6">
+                        <h4 class="text-xl font-extrabold text-blue-700 mb-2 flex items-center gap-2">✏️ 1. Huruf Hijaiah</h4>
+                        <div class="bg-blue-100 rounded-xl p-4 text-slate-700 text-base md:text-lg leading-relaxed space-y-2">
+                            <p>Huruf hijaiah adalah <b>huruf-huruf yang digunakan dalam Al-Qur'an</b>. Jumlahnya ada <b>29 huruf</b>. Cara membaca Al-Qur'an adalah dari <b>kanan ke kiri</b>, berbeda dengan tulisan Indonesia yang dibaca dari kiri ke kanan.</p>
+                            <p>Agar bisa membaca huruf hijaiah dengan benar, kita harus mengenal <b>harakat</b> (tanda baca).</p>
+                        </div>
+                    </div>
+
+                    <!-- Sub: Harakat -->
+                    <div class="mb-6">
+                        <h4 class="text-xl font-extrabold text-blue-700 mb-2 flex items-center gap-2">🔤 2. Mengenal Harakat (Tanda Baca)</h4>
+                        <div class="bg-blue-100 rounded-xl p-4 text-slate-700 text-base md:text-lg leading-relaxed space-y-3">
+                            <p>Harakat adalah <b>tanda baca pada huruf hijaiah</b> yang menentukan cara membaca huruf tersebut. Berikut macam-macam harakat:</p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-2">
+                                <div class="bg-white rounded-lg p-3 border border-blue-200 shadow-sm">
+                                    <p class="font-extrabold text-blue-700">Fathah (◌َ)</p>
+                                    <p>Dibaca <b>"a"</b> → contoh: بَ dibaca "Ba"</p>
+                                </div>
+                                <div class="bg-white rounded-lg p-3 border border-blue-200 shadow-sm">
+                                    <p class="font-extrabold text-blue-700">Kasrah (◌ِ)</p>
+                                    <p>Dibaca <b>"i"</b>, letaknya di <b>bawah</b> huruf → contoh: بِ dibaca "Bi"</p>
+                                </div>
+                                <div class="bg-white rounded-lg p-3 border border-blue-200 shadow-sm">
+                                    <p class="font-extrabold text-blue-700">Dammah (◌ُ)</p>
+                                    <p>Dibaca <b>"u"</b> → contoh: بُ dibaca "Bu"</p>
+                                </div>
+                                <div class="bg-white rounded-lg p-3 border border-blue-200 shadow-sm">
+                                    <p class="font-extrabold text-blue-700">Fathatain (◌ً)</p>
+                                    <p>Dibaca <b>"-an"</b> → contoh: مَن dibaca "Man"</p>
+                                </div>
+                                <div class="bg-white rounded-lg p-3 border border-blue-200 shadow-sm">
+                                    <p class="font-extrabold text-blue-700">Kasratain (◌ٍ)</p>
+                                    <p>Dibaca <b>"-in"</b></p>
+                                </div>
+                                <div class="bg-white rounded-lg p-3 border border-blue-200 shadow-sm">
+                                    <p class="font-extrabold text-blue-700">Dammatain (◌ٌ)</p>
+                                    <p>Dibaca <b>"-un"</b></p>
+                                </div>
+                                <div class="bg-white rounded-lg p-3 border border-blue-200 shadow-sm">
+                                    <p class="font-extrabold text-blue-700">Sukun (◌ْ)</p>
+                                    <p>Tanda <b>mati/berhenti</b>, bentuknya seperti lingkaran kecil di atas huruf → huruf dibaca tanpa bunyi vokal</p>
+                                </div>
+                                <div class="bg-white rounded-lg p-3 border border-blue-200 shadow-sm">
+                                    <p class="font-extrabold text-blue-700">Tasydid / Syiddah (◌ّ)</p>
+                                    <p>Tanda <b>ganda/ditekan</b>, bentuknya seperti huruf 'w' kecil → huruf dibaca lebih tebal/berat</p>
+                                </div>
+                            </div>
+                            <div class="bg-yellow-100 border border-yellow-400 rounded-lg p-3 mt-2 text-yellow-800 font-semibold">
+                                💡 Tips: Belajar harakat harus pelan-pelan dan berlatih setiap hari bersama orang tua atau guru mengaji!
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sub: Adab Membaca -->
+                    <div class="mb-6">
+                        <h4 class="text-xl font-extrabold text-blue-700 mb-2 flex items-center gap-2">🕌 3. Adab (Cara Sopan) Membaca Al-Qur'an</h4>
+                        <div class="bg-blue-100 rounded-xl p-4 text-slate-700 text-base md:text-lg leading-relaxed">
+                            <ul class="list-disc pl-6 space-y-2">
+                                <li>🤲 Membaca <b>ta'awudz</b> (A'udzubillahi minasy-syaithanirrajim) dan <b>basmalah</b> (Bismillahirrahmanirrahim) sebelum membaca.</li>
+                                <li>🧼 Pastikan tubuh dan tempat dalam keadaan <b>suci dan bersih</b>.</li>
+                                <li>😊 Membaca dengan <b>tenang, sopan, dan tartil</b> (pelan dan jelas).</li>
+                                <li>🚫 Tidak bercanda atau bermain saat membaca Al-Qur'an.</li>
+                                <li>🪑 Duduk dengan posisi yang <b>baik dan sopan</b>.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Sub: Surah Al-Ikhlas -->
+                    <div>
+                        <h4 class="text-xl font-extrabold text-blue-700 mb-2 flex items-center gap-2">⭐ 4. Surah Al-Ikhlas</h4>
+                        <div class="bg-blue-100 rounded-xl p-4 text-slate-700 text-base md:text-lg leading-relaxed space-y-3">
+                            <p>Surah Al-Ikhlas adalah salah satu surah pendek yang sangat penting dan sering dibaca dalam shalat. Kata <b>"Al-Ikhlas"</b> berarti <b>Keesaan Allah</b> atau kemurnian tauhid.</p>
+                            <div class="bg-white rounded-lg p-4 border-2 border-blue-300 shadow-sm space-y-2">
+                                <p class="font-extrabold text-blue-800">📋 Fakta Surah Al-Ikhlas:</p>
+                                <ul class="list-disc pl-5 space-y-1">
+                                    <li>Terdiri dari <b>4 ayat</b></li>
+                                    <li>Termasuk Surah <b>Makkiyah</b> (diturunkan di Makkah)</li>
+                                    <li>Urutan ke-<b>112</b> dalam Al-Qur'an</li>
+                                    <li>Membaca 1x Surah Al-Ikhlas pahalanya seperti membaca <b>⅓ (sepertiga) Al-Qur'an</b></li>
+                                </ul>
+                            </div>
+                            <p class="font-bold text-blue-800 mt-2">Isi dan pesan Surah Al-Ikhlas:</p>
+                            <ul class="list-disc pl-6 space-y-2">
+                                <li><b>Ayat 1</b> – "Qul huwallahu Ahad" → Allah itu <b>Maha Esa (Satu)</b>, tidak ada sekutu bagi-Nya.</li>
+                                <li><b>Ayat 2</b> – "Allahus-Shamad" → Allah adalah <b>tempat bergantung</b> segala sesuatu. Hanya kepada Allah kita meminta pertolongan.</li>
+                                <li><b>Ayat 3</b> – "Lam yalid walam yuulad" → Allah <b>tidak beranak</b> dan <b>tidak diperanakkan</b>. Allah tidak punya anak dan tidak punya orang tua.</li>
+                                <li><b>Ayat 4</b> – "Walam yakullahu kufuwan ahad" → Tidak ada sesuatu pun yang <b>setara/menyamai</b> Allah.</li>
+                            </ul>
+                            <div class="bg-green-100 border border-green-400 rounded-lg p-3 mt-2 text-green-800 font-semibold">
+                                🌟 Pelajaran: Kita harus percaya bahwa Allah itu <b>Satu (Esa)</b> dan tidak ada Tuhan selain Allah. Inilah inti dari <b>Tauhid</b> dalam Islam!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ======================== MATERI BAB 7 ======================== -->
+                <div class="bg-green-50 p-6 md:p-10 rounded-2xl border-l-8 border-green-500 shadow-sm">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="text-4xl">❤️</span>
+                        <h3 class="text-2xl md:text-3xl font-extrabold text-green-800">Bab 7: Kasih Sayang terhadap Sesama</h3>
+                    </div>
+
+                    <!-- Pembuka -->
+                    <div class="bg-white border-2 border-green-200 rounded-xl p-5 mb-6 shadow-sm">
+                        <p class="text-slate-700 text-lg leading-relaxed">
+                            <b class="text-green-700">Islam adalah agama kasih sayang (rahmatan lil 'alamin)</b>, artinya Islam membawa kasih sayang bagi seluruh alam semesta.
+                            Seorang muslim yang baik harus menyayangi sesama manusia, hewan, tumbuhan, dan seluruh makhluk ciptaan Allah SWT.
+                        </p>
+                    </div>
+
+                    <!-- Sub: Ar-Rahman & Ar-Rahim -->
+                    <div class="mb-6">
+                        <h4 class="text-xl font-extrabold text-green-700 mb-2 flex items-center gap-2">🌟 1. Asmaulhusna: Ar-Rahman dan Ar-Rahim</h4>
+                        <div class="bg-green-100 rounded-xl p-4 text-slate-700 text-base md:text-lg leading-relaxed space-y-3">
+                            <p><b>Asmaulhusna</b> adalah nama-nama Allah yang baik dan indah. Jumlahnya ada <b>99 nama</b>. Dua nama Allah yang berkaitan dengan kasih sayang adalah:</p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                <div class="bg-white rounded-xl p-4 border-2 border-green-300 shadow-sm text-center">
+                                    <p class="text-3xl font-black text-green-700 mb-1">الرَّحْمَنُ</p>
+                                    <p class="font-extrabold text-green-800 text-lg">Ar-Rahman</p>
+                                    <p class="text-slate-600 mt-1">Allah <b>Maha Pengasih</b> kepada seluruh makhluk-Nya di dunia, baik yang beriman maupun yang tidak beriman.</p>
+                                </div>
+                                <div class="bg-white rounded-xl p-4 border-2 border-green-300 shadow-sm text-center">
+                                    <p class="text-3xl font-black text-green-700 mb-1">الرَّحِيمُ</p>
+                                    <p class="font-extrabold text-green-800 text-lg">Ar-Rahim</p>
+                                    <p class="text-slate-600 mt-1">Allah <b>Maha Penyayang</b> khusus kepada orang-orang yang beriman di akhirat kelak.</p>
+                                </div>
+                            </div>
+                            <p class="mt-2">Dua nama itulah yang ada dalam kalimat <b>Bismillahirrahmanirrahim</b> yang selalu kita baca setiap memulai kegiatan.</p>
+                            <div class="bg-yellow-100 border border-yellow-400 rounded-lg p-3 mt-2 text-yellow-800 font-semibold">
+                                💡 Bukti kasih sayang Allah: Allah memberikan kita udara untuk bernapas, makanan, kesehatan, keluarga, dan semua nikmat lainnya — semuanya gratis!
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sub: Meneladani Nabi -->
+                    <div class="mb-6">
+                        <h4 class="text-xl font-extrabold text-green-700 mb-2 flex items-center gap-2">☀️ 2. Meneladani Kasih Sayang Nabi Muhammad saw</h4>
+                        <div class="bg-green-100 rounded-xl p-4 text-slate-700 text-base md:text-lg leading-relaxed space-y-2">
+                            <p>Nabi Muhammad saw adalah teladan terbaik dalam hal kasih sayang. Allah SWT mengutus Nabi Muhammad sebagai <b>rahmatan lil 'alamin</b> (rahmat bagi seluruh alam).</p>
+                            <p>Berikut contoh kasih sayang Nabi Muhammad saw:</p>
+                            <ul class="list-disc pl-6 space-y-2 mt-1">
+                                <li>👦 Nabi sangat <b>menyayangi anak-anak</b>. Beliau sering mengajak bermain dan memeluk anak-anak kecil.</li>
+                                <li>👨‍👩‍👧 Nabi sangat <b>menyayangi keluarga</b>. Beliau selalu bersikap lemah lembut kepada istri dan keluarganya.</li>
+                                <li>🐱 Nabi sangat <b>menyayangi hewan</b>. Beliau melarang menyiksa hewan dan mengajarkan memberi makan hewan dengan baik.</li>
+                                <li>🌿 Nabi <b>mencintai tumbuhan dan alam</b>. Beliau menganjurkan kita untuk menanam pohon dan menjaga lingkungan.</li>
+                                <li>😊 Nabi selalu <b>tersenyum dan mengucapkan salam</b> saat bertemu orang lain.</li>
+                                <li>💝 Nabi tidak pernah <b>membalas kejahatan dengan kejahatan</b>, melainkan dengan kebaikan dan doa.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Sub: Cara Menunjukkan Kasih Sayang -->
+                    <div class="mb-6">
+                        <h4 class="text-xl font-extrabold text-green-700 mb-2 flex items-center gap-2">🤝 3. Cara Menunjukkan Kasih Sayang dalam Kehidupan Sehari-hari</h4>
+                        <div class="bg-green-100 rounded-xl p-4 text-slate-700 text-base md:text-lg leading-relaxed">
+                            <ul class="list-disc pl-6 space-y-2">
+                                <li>🏠 <b>Di Rumah:</b> Membantu orang tua, bersikap sopan kepada kakak/adik, dan merawat hewan peliharaan.</li>
+                                <li>🏫 <b>Di Sekolah:</b> Menolong teman yang kesulitan, tidak mengejek teman, berbagi alat tulis, dan meminta maaf jika bersalah.</li>
+                                <li>🌳 <b>Di Lingkungan:</b> Menyayangi tumbuhan dengan menyiramnya, tidak membuang sampah sembarangan, dan tidak menyakiti hewan.</li>
+                                <li>🙏 <b>Kepada Semua Orang:</b> Selalu tersenyum, mengucapkan salam, dan mendoakan kebaikan untuk orang lain.</li>
+                            </ul>
+                            <div class="bg-blue-100 border border-blue-400 rounded-lg p-3 mt-3 text-blue-800 font-semibold">
+                                🌟 Hadis Nabi: "Orang yang menyayangi makhluk di bumi, akan disayangi oleh yang di langit (Allah dan malaikat)."
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sub: Manfaat Kasih Sayang -->
+                    <div>
+                        <h4 class="text-xl font-extrabold text-green-700 mb-2 flex items-center gap-2">✨ 4. Manfaat Memiliki Sifat Kasih Sayang</h4>
+                        <div class="bg-green-100 rounded-xl p-4 text-slate-700 text-base md:text-lg leading-relaxed">
+                            <ul class="list-disc pl-6 space-y-2">
+                                <li>💛 Mempunyai banyak <b>teman</b> yang baik.</li>
+                                <li>🏡 Hidup <b>rukun dan damai</b> di rumah dan sekolah.</li>
+                                <li>✝️ Mendapat <b>pahala dan ridha Allah</b> SWT.</li>
+                                <li>💪 Hati menjadi <b>tenang dan bahagia</b>.</li>
+                                <li>😇 Disayangi oleh Allah, malaikat, dan sesama manusia.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ======================== MATERI BAB 8 ======================== -->
+                <div class="bg-yellow-50 p-6 md:p-10 rounded-2xl border-l-8 border-yellow-500 shadow-sm">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="text-4xl">⏰</span>
+                        <h3 class="text-2xl md:text-3xl font-extrabold text-yellow-800">Bab 8: Aku Suka Berterima Kasih dan Disiplin</h3>
+                    </div>
+
+                    <!-- Pembuka -->
+                    <div class="bg-white border-2 border-yellow-200 rounded-xl p-5 mb-6 shadow-sm">
+                        <p class="text-slate-700 text-lg leading-relaxed">
+                            Dua sifat mulia seorang muslim yang baik adalah <b class="text-yellow-700">pandai berterima kasih (syukur)</b> dan <b class="text-yellow-700">disiplin</b> dalam kehidupan sehari-hari.
+                            Allah SWT menyukai orang-orang yang selalu bersyukur dan yang hidup dengan teratur dan disiplin.
+                        </p>
+                    </div>
+
+                    <!-- Sub: Berterima Kasih -->
+                    <div class="mb-6">
+                        <h4 class="text-xl font-extrabold text-yellow-700 mb-2 flex items-center gap-2">🙏 1. Berterima Kasih (Bersyukur)</h4>
+                        <div class="bg-yellow-100 rounded-xl p-4 text-slate-700 text-base md:text-lg leading-relaxed space-y-3">
+                            <p>Berterima kasih adalah ungkapan rasa syukur atas bantuan atau kebaikan yang kita terima. Dalam Islam, berterima kasih ada dua:</p>
+
+                            <div class="bg-white rounded-lg p-4 border border-yellow-300 shadow-sm">
+                                <p class="font-extrabold text-yellow-800 mb-2">🤲 Berterima Kasih kepada Allah (Syukur):</p>
+                                <ul class="list-disc pl-5 space-y-1">
+                                    <li>Ucapkan <b>"Alhamdulillah"</b> (segala puji bagi Allah) setiap saat, terutama setelah mendapat nikmat.</li>
+                                    <li>Menggunakan nikmat Allah untuk hal-hal yang baik, misalnya memakai kesehatan untuk beribadah dan belajar.</li>
+                                    <li>Allah berjanji: <b>"Jika kamu bersyukur, pasti Aku akan menambah nikmatmu."</b> (QS. Ibrahim: 7)</li>
+                                </ul>
+                            </div>
+
+                            <div class="bg-white rounded-lg p-4 border border-yellow-300 shadow-sm">
+                                <p class="font-extrabold text-yellow-800 mb-2">😊 Berterima Kasih kepada Sesama Manusia:</p>
+                                <ul class="list-disc pl-5 space-y-1">
+                                    <li>Ucapkan <b>"Terima kasih"</b> dengan tulus saat dibantu orang lain.</li>
+                                    <li>Ucapkan <b>"Jazakallah Khayran"</b> (semoga Allah membalasmu dengan kebaikan) sebagai ucapan terima kasih dalam bahasa Arab.</li>
+                                    <li>Balaskan kebaikan dengan kebaikan lagi, atau minimal dengan <b>senyuman dan doa</b>.</li>
+                                    <li>Jika meminjam barang teman, kembalikan dengan baik dan ucapkan terima kasih.</li>
+                                </ul>
+                            </div>
+
+                            <div class="bg-green-100 border border-green-400 rounded-lg p-3 mt-1 text-green-800 font-semibold">
+                                🌟 Hadis Nabi: "Barang siapa yang tidak berterima kasih kepada manusia, maka ia tidak bersyukur kepada Allah."
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sub: Disiplin -->
+                    <div class="mb-6">
+                        <h4 class="text-xl font-extrabold text-yellow-700 mb-2 flex items-center gap-2">⚡ 2. Disiplin</h4>
+                        <div class="bg-yellow-100 rounded-xl p-4 text-slate-700 text-base md:text-lg leading-relaxed space-y-3">
+                            <p><b>Disiplin</b> artinya <b>taat dan patuh pada aturan</b> yang berlaku, baik di rumah, di sekolah, maupun di lingkungan sekitar.
+                            Anak yang disiplin akan menjadi anak yang sukses karena terbiasa teratur dan bertanggung jawab.</p>
+                            <p>Allah SWT sangat menyukai orang yang disiplin dan teratur dalam hidupnya.</p>
+                        </div>
+                    </div>
+
+                    <!-- Sub: Contoh Disiplin -->
+                    <div class="mb-6">
+                        <h4 class="text-xl font-extrabold text-yellow-700 mb-2 flex items-center gap-2">📋 3. Contoh-Contoh Sikap Disiplin</h4>
+                        <div class="bg-yellow-100 rounded-xl p-4 text-slate-700 text-base md:text-lg leading-relaxed space-y-3">
+
+                            <div class="bg-white rounded-lg p-4 border border-yellow-300 shadow-sm">
+                                <p class="font-extrabold text-yellow-800 mb-2">🌅 Disiplin di Pagi Hari:</p>
+                                <ul class="list-disc pl-5 space-y-1">
+                                    <li><b>Bangun pagi tepat waktu</b> agar tidak terlambat shalat Subuh dan berangkat sekolah.</li>
+                                    <li>Langsung <b>mandi, sikat gigi, dan berpakaian rapi</b> setelah bangun tidur.</li>
+                                    <li><b>Merapikan tempat tidur</b> sebelum pergi ke sekolah.</li>
+                                </ul>
+                            </div>
+
+                            <div class="bg-white rounded-lg p-4 border border-yellow-300 shadow-sm">
+                                <p class="font-extrabold text-yellow-800 mb-2">🏫 Disiplin di Sekolah:</p>
+                                <ul class="list-disc pl-5 space-y-1">
+                                    <li><b>Berangkat sekolah tepat waktu</b>, tidak terlambat.</li>
+                                    <li><b>Mendengarkan guru</b> dengan baik saat pelajaran berlangsung.</li>
+                                    <li>Mengerjakan <b>PR dan tugas</b> dengan sungguh-sungguh.</li>
+                                    <li><b>Antre dengan tertib</b> saat membeli jajan di kantin.</li>
+                                    <li>Mematuhi <b>peraturan sekolah</b>.</li>
+                                </ul>
+                            </div>
+
+                            <div class="bg-white rounded-lg p-4 border border-yellow-300 shadow-sm">
+                                <p class="font-extrabold text-yellow-800 mb-2">🕌 Disiplin dalam Ibadah:</p>
+                                <ul class="list-disc pl-5 space-y-1">
+                                    <li><b>Shalat 5 waktu tepat waktu</b> dan tidak dilewatkan.</li>
+                                    <li>Rajin <b>mengaji</b> setiap hari.</li>
+                                    <li>Berdoa sebelum dan sesudah melakukan kegiatan.</li>
+                                </ul>
+                            </div>
+
+                            <div class="bg-white rounded-lg p-4 border border-yellow-300 shadow-sm">
+                                <p class="font-extrabold text-yellow-800 mb-2">🏠 Disiplin di Rumah:</p>
+                                <ul class="list-disc pl-5 space-y-1">
+                                    <li><b>Merapikan mainan</b> setelah selesai bermain.</li>
+                                    <li><b>Tidur tepat waktu</b> dan tidak begadang agar bisa bangun pagi.</li>
+                                    <li><b>Mencuci tangan</b> sebelum dan sesudah makan.</li>
+                                    <li>Membuang sampah pada <b>tempatnya</b>.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sub: Manfaat Disiplin -->
+                    <div>
+                        <h4 class="text-xl font-extrabold text-yellow-700 mb-2 flex items-center gap-2">🏆 4. Manfaat Hidup Disiplin</h4>
+                        <div class="bg-yellow-100 rounded-xl p-4 text-slate-700 text-base md:text-lg leading-relaxed">
+                            <ul class="list-disc pl-6 space-y-2">
+                                <li>🎓 Lebih mudah <b>meraih cita-cita</b> karena terbiasa belajar dengan teratur.</li>
+                                <li>💪 Badan menjadi <b>sehat</b> karena pola hidup yang teratur.</li>
+                                <li>😊 <b>Orang tua dan guru</b> akan merasa bangga dan senang.</li>
+                                <li>🌟 Mendapat <b>pahala dari Allah</b> karena menaati aturan-Nya.</li>
+                                <li>👏 Dihormati dan <b>dipercaya</b> oleh orang lain.</li>
+                            </ul>
+                            <div class="bg-blue-100 border border-blue-400 rounded-lg p-3 mt-3 text-blue-800 font-semibold text-center">
+                                🌟 Ingat: Anak yang disiplin dan selalu berterima kasih adalah anak yang dicintai Allah, orang tua, guru, dan teman-teman!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- PILIH BAB KUIS SCREEN -->
+        <div id="screen-pilih-bab" class="w-full max-w-5xl mt-4 hidden-screen">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-3xl font-extrabold text-blue-800">Pilih Bab Kuis</h2>
+                <button onclick="showScreen('screen-home')" class="bg-yellow-400 hover:bg-yellow-500 text-yellow-900 font-bold py-2 px-4 md:py-3 md:px-6 rounded-xl border-2 border-yellow-500 shadow-md transition flex items-center gap-2 transform hover:-translate-y-1">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                    Kembali
+                </button>
+            </div>
+            <p class="text-slate-600 mb-8 text-lg font-medium">Pilih materi evaluasi yang ingin kamu kerjakan hari ini.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div onclick="lanjutKeForm('bab6', 'Bab 6: Al-Qur\'an Pedoman Hidupku')" class="bg-gradient-to-br from-blue-400 to-blue-600 p-8 rounded-3xl cursor-pointer text-center hover:scale-105 transition transform shadow-xl text-white border-4 border-blue-300">
+                    <div class="text-6xl mb-4 drop-shadow-md">📖</div>
+                    <h3 class="text-2xl font-extrabold mb-2">Bab 6</h3>
+                    <p class="text-blue-100 font-medium">Al-Qur'an Pedoman Hidupku</p>
+                </div>
+                <div onclick="lanjutKeForm('bab7', 'Bab 7: Kasih Sayang')" class="bg-gradient-to-br from-green-400 to-green-600 p-8 rounded-3xl cursor-pointer text-center hover:scale-105 transition transform shadow-xl text-white border-4 border-green-300">
+                    <div class="text-6xl mb-4 drop-shadow-md">❤️</div>
+                    <h3 class="text-2xl font-extrabold mb-2">Bab 7</h3>
+                    <p class="text-green-100 font-medium">Kasih Sayang terhadap Sesama</p>
+                </div>
+                <div onclick="lanjutKeForm('bab8', 'Bab 8: Terima Kasih & Disiplin')" class="bg-gradient-to-br from-yellow-300 to-yellow-500 p-8 rounded-3xl cursor-pointer text-center hover:scale-105 transition transform shadow-xl text-yellow-900 border-4 border-yellow-200">
+                    <div class="text-6xl mb-4 drop-shadow-md">⏰</div>
+                    <h3 class="text-2xl font-extrabold mb-2">Bab 8</h3>
+                    <p class="text-yellow-800 font-medium">Terima Kasih dan Disiplin</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- FORM KUIS SCREEN -->
+        <div id="screen-form-kuis" class="w-full max-w-lg bg-panel rounded-3xl p-8 md:p-10 mt-4 hidden-screen shadow-2xl">
+            <h2 class="text-3xl font-extrabold text-center text-blue-700 mb-2">Game Ulat Pengetahuan</h2>
+            <p id="label-bab-terpilih" class="text-center text-slate-500 font-medium mb-6 pb-4 border-b-2 border-blue-100">-</p>
+            
+            <div class="space-y-5">
+                <div>
+                    <label class="block font-bold text-blue-800 mb-2 text-sm uppercase tracking-wider">Nama Lengkap</label>
+                    <input type="text" id="input-nama" placeholder="Contoh: Fudak Winduko" class="w-full px-5 py-4 rounded-xl input-light text-lg font-medium">
+                </div>
+                <div>
+                    <label class="block font-bold text-blue-800 mb-2 text-sm uppercase tracking-wider">Asal Sekolah</label>
+                    <input type="text" id="input-sekolah" placeholder="Contoh: SDN Ngadirejo 03" class="w-full px-5 py-4 rounded-xl input-light text-lg font-medium">
+                </div>
+                <div>
+                    <label class="block font-bold text-blue-800 mb-2 text-sm uppercase tracking-wider">Kelas</label>
+                    <input type="text" id="input-kelas" placeholder="Diisi manual..." class="w-full px-5 py-4 rounded-xl input-light text-lg font-medium">
+                </div>
+                <div>
+                    <label class="block font-bold text-blue-800 mb-2 text-sm uppercase tracking-wider">Jumlah Soal</label>
+                    <select id="input-jumlah" class="w-full px-5 py-4 rounded-xl input-light text-lg font-bold cursor-pointer text-blue-700">
+                        <option value="15">15 Soal</option>
+                        <option value="20">20 Soal</option>
+                        <option value="25">25 Soal</option>
+                    </select>
+                </div>
+                
+                <div class="pt-6 flex gap-4">
+                    <button onclick="showScreen('screen-pilih-bab')" class="w-1/3 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-4 rounded-xl border-2 border-slate-300 transition flex items-center justify-center gap-1">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                        Batal
+                    </button>
+                    <button onclick="mulaiKuis()" class="w-2/3 bg-yellow-400 hover:bg-yellow-500 text-yellow-900 font-extrabold py-4 rounded-xl shadow-lg border-2 border-yellow-500 transition transform hover:scale-[1.02] text-lg">
+                        Mulai Main! 🚀
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- GAME SCREEN (Snake Game) -->
+        <div id="screen-game" class="w-full max-w-4xl mt-2 hidden-screen text-center flex-1 flex flex-col items-center justify-center">
+            
+            <div class="w-full flex justify-between items-center mb-4 z-10 relative">
+                <button onclick="akhiriKuis()" class="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 md:py-3 md:px-6 rounded-xl shadow-md border-2 border-red-600 flex items-center gap-2 transition transform hover:-translate-y-1">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                    Berhenti
+                </button>
+                <h2 class="text-xl md:text-2xl font-extrabold text-blue-900 bg-yellow-400 inline-block px-8 py-2 md:py-3 rounded-full shadow-lg border-4 border-white">
+                    Apel Dimakan: (<span id="progress-text">0</span>)
+                </h2>
+                <div class="w-[100px] md:w-[150px]"></div> <!-- Spacer for flex alignment -->
+            </div>
+            
+            <!-- Kontainer Game Ular (Dikembalikan ke warna hijau) -->
+            <div class="w-full bg-green-700 p-3 md:p-5 rounded-[2rem] border-[10px] border-yellow-400 shadow-2xl flex flex-col items-center">
+                
+                <!-- Area Permainan (Canvas) (Tetap warna tanah/coklat) -->
+                <canvas id="snake-canvas" width="400" height="400" class="dirt-bg rounded-xl border-4 border-amber-950 shadow-inner w-full max-w-[400px] aspect-square block"></canvas>
+                
+                <!-- D-Pad Controls for Mobile/Touch -->
+                <div class="mt-6 flex flex-col items-center gap-2 mb-2 no-select">
+                    <!-- Atas -->
+                    <button onclick="moveSnake('UP')" class="bg-yellow-400 hover:bg-yellow-300 text-yellow-900 w-16 h-16 rounded-lg text-3xl font-black shadow-[0_6px_0_#ca8a04] active:shadow-none active:translate-y-[6px]">
+                        ▲
+                    </button>
+                    <!-- Kiri & Kanan -->
+                    <div class="flex gap-16">
+                        <button onclick="moveSnake('LEFT')" class="bg-yellow-400 hover:bg-yellow-300 text-yellow-900 w-16 h-16 rounded-lg text-3xl font-black shadow-[0_6px_0_#ca8a04] active:shadow-none active:translate-y-[6px]">
+                            ◀
+                        </button>
+                        <button onclick="moveSnake('RIGHT')" class="bg-yellow-400 hover:bg-yellow-300 text-yellow-900 w-16 h-16 rounded-lg text-3xl font-black shadow-[0_6px_0_#ca8a04] active:shadow-none active:translate-y-[6px]">
+                            ▶
+                        </button>
+                    </div>
+                    <!-- Bawah -->
+                    <button onclick="moveSnake('DOWN')" class="bg-yellow-400 hover:bg-yellow-300 text-yellow-900 w-16 h-16 rounded-lg text-3xl font-black shadow-[0_6px_0_#ca8a04] active:shadow-none active:translate-y-[6px]">
+                        ▼
+                    </button>
+                </div>
+                <p class="text-green-200 text-sm mt-2 font-semibold">Tekan tombol panah untuk bergerak satu langkah.</p>
+                <p class="text-green-300 text-xs font-semibold">*Bisa juga menggunakan panah di keyboard laptop.</p>
+            </div>
+        </div>
+
+        <!-- MODAL SOAL (MENUMPUK KE BAWAH / VERTIKAL) -->
+        <div id="modal-soal" class="fixed inset-0 bg-blue-900/60 backdrop-blur-md z-50 flex items-center justify-center hidden-screen p-4">
+            <div class="bg-white border-t-8 border-yellow-400 w-full max-w-2xl rounded-3xl p-8 shadow-2xl animate-slide-up flex flex-col">
+                <div class="text-center mb-4">
+                    <span id="indikator-soal" class="bg-blue-100 text-blue-800 font-extrabold px-6 py-2 rounded-full text-sm border border-blue-300 shadow-sm uppercase tracking-widest">
+                        Soal 1
+                    </span>
+                </div>
+                <h3 class="text-2xl md:text-3xl font-extrabold text-center text-slate-800 mb-8 leading-tight" id="teks-soal">Pertanyaan disini...</h3>
+                <div id="opsi-jawaban" class="space-y-4 w-full">
+                    <!-- Opsi digenerate dari JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- HASIL SCREEN -->
+        <div id="screen-hasil" class="w-full max-w-4xl bg-panel border-t-8 border-yellow-400 rounded-3xl p-8 md:p-12 mt-10 text-center hidden-screen shadow-2xl">
+            <div class="text-7xl mb-4 drop-shadow-md">🏆</div>
+            <h2 class="text-4xl md:text-5xl font-extrabold text-blue-700 mb-2">Evaluasi Selesai!</h2>
+            <p class="text-xl md:text-2xl text-slate-700 mb-2 font-medium">Kerja Bagus <span id="hasil-nama" class="font-extrabold text-blue-600"></span>!</p>
+            <p class="text-slate-500 mb-10 pb-6 border-b-2 border-blue-100 font-medium" id="hasil-bab"></p>
+            
+            <div class="flex flex-wrap justify-center gap-6 mb-10">
+                <div class="bg-green-50 border-2 border-green-400 p-6 md:p-8 rounded-2xl w-40 shadow-sm">
+                    <p class="text-green-600 font-extrabold text-sm uppercase tracking-wider">Benar</p>
+                    <p id="hasil-benar" class="text-5xl font-black text-green-600 mt-2">0</p>
+                </div>
+                <div class="bg-red-50 border-2 border-red-400 p-6 md:p-8 rounded-2xl w-40 shadow-sm">
+                    <p class="text-red-600 font-extrabold text-sm uppercase tracking-wider">Salah</p>
+                    <p id="hasil-salah" class="text-5xl font-black text-red-600 mt-2">0</p>
+                </div>
+                <div class="bg-blue-50 border-2 border-blue-400 p-6 md:p-8 rounded-2xl w-48 shadow-lg transform scale-110">
+                    <p class="text-blue-700 font-extrabold text-sm uppercase tracking-wider">Nilai Akhir</p>
+                    <p id="hasil-nilai" class="text-6xl font-black text-blue-700 mt-2 drop-shadow-sm">0</p>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row justify-center gap-4 mt-8">
+                <button onclick="downloadWord()" class="bg-blue-600 hover:bg-blue-700 text-white font-extrabold py-4 px-8 rounded-xl shadow-lg border-2 border-blue-800 flex items-center justify-center gap-2 transition transform hover:-translate-y-1">
+                    📄 Download Ms. Word
+                </button>
+                <button onclick="showScreen('screen-home')" class="bg-yellow-400 hover:bg-yellow-500 text-yellow-900 font-extrabold py-4 px-8 rounded-xl shadow-lg border-2 border-yellow-600 transition transform hover:-translate-y-1 flex items-center justify-center gap-2">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                    Menu Utama
+                </button>
+            </div>
+        </div>
+
+        <!-- MODAL KONFIRMASI BERHENTI -->
+        <div id="modal-konfirmasi" class="fixed inset-0 bg-blue-900/80 backdrop-blur-sm z-50 flex items-center justify-center hidden-screen p-4">
+            <div class="bg-white border-t-8 border-yellow-400 w-full max-w-sm rounded-3xl p-8 shadow-2xl text-center transform transition-all">
+                <div class="text-yellow-500 mb-4 flex justify-center">
+                    <svg class="w-20 h-20" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 17h.01"></path></svg>
+                </div>
+                <h3 class="text-3xl font-extrabold text-slate-800 mb-2">Yakin mau kembali?</h3>
+                <p class="text-slate-500 mb-8 font-medium">Permainan yang sedang berjalan akan dihentikan.</p>
+                <div class="flex gap-4 justify-center">
+                    <button onclick="konfirmasiBerhenti()" class="w-1/2 bg-red-500 hover:bg-red-600 text-white font-extrabold py-3 rounded-xl shadow-md border-2 border-red-600 transition transform hover:-translate-y-1">Ya</button>
+                    <button onclick="tutupKonfirmasi()" class="w-1/2 bg-slate-200 hover:bg-slate-300 text-slate-700 font-extrabold py-3 rounded-xl border-2 border-slate-300 transition transform hover:-translate-y-1">Tidak</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FOOTER COPYRIGHT -->
+    <footer class="w-full text-center py-6 text-slate-500 font-medium text-sm border-t-2 border-blue-100 z-10 mt-auto bg-white/60 backdrop-blur-sm">
+        &copy; 2026 PAI E-Learning - Media Pembelajaran Interaktif.<br>
+        Created By Fudak Winduko
+    </footer>
+
+<script>
+    // --- DATA BANK SOAL PAI KELAS 1 (BAB 6, 7, 8 - 25 Soal per BAB) ---
+    const bankSoal = {
+        bab6: [
+            { q: "Tanda baca dalam Al-Qur'an disebut dengan...", options: ["Titik", "Harakat", "Koma"], a: 1 },
+            { q: "Harakat fathah dibaca dengan bunyi...", options: ["A", "I", "U"], a: 0 },
+            { q: "Harakat kasrah letaknya ada di... huruf.", options: ["Atas", "Samping", "Bawah"], a: 2 },
+            { q: "Harakat dammah dibaca dengan bunyi...", options: ["A", "I", "U"], a: 2 },
+            { q: "Harakat fathatain dibaca dengan bunyi...", options: ["An", "In", "Un"], a: 0 },
+            { q: "Harakat kasratain dibaca dengan bunyi...", options: ["An", "In", "Un"], a: 1 },
+            { q: "Harakat dammatain dibaca dengan bunyi...", options: ["An", "In", "Un"], a: 2 },
+            { q: "Tanda sukun berarti huruf tersebut dibaca...", options: ["Panjang", "Mati (Berhenti)", "Dengung"], a: 1 },
+            { q: "Bentuk tanda sukun adalah seperti...", options: ["Garis miring", "Huruf W kecil", "Lingkaran kecil"], a: 2 },
+            { q: "Tanda tasydid atau syiddah bentuknya seperti...", options: ["Huruf W kecil", "Titik dua", "Lingkaran"], a: 0 },
+            { q: "Huruf yang memiliki tanda tasydid dibaca secara...", options: ["Cepat", "Ganda/Ditekan", "Pendek"], a: 1 },
+            { q: "Membaca Al-Qur'an dari arah...", options: ["Kiri ke Kanan", "Atas ke Bawah", "Kanan ke Kiri"], a: 2 },
+            { q: "Surah Al-Ikhlas terdiri dari... ayat.", options: ["3", "4", "5"], a: 1 },
+            { q: "Arti dari kata 'Al-Ikhlas' adalah...", options: ["Keesaan Allah", "Pembukaan", "Manusia"], a: 0 },
+            { q: "Surah Al-Ikhlas menjelaskan bahwa Allah itu Maha...", options: ["Besar", "Esa (Satu)", "Pemaaf"], a: 1 },
+            { q: "Ayat pertama Surah Al-Ikhlas berbunyi 'Qul huwallahu...'", options: ["Ahad", "Shamad", "Kufuwan"], a: 0 },
+            { q: "Allah As-Shamad artinya Allah tempat kita...", options: ["Bermain", "Bergantung/Meminta", "Bersembunyi"], a: 1 },
+            { q: "Surah Al-Ikhlas menegaskan bahwa Allah tidak beranak dan tidak...", options: ["Makan", "Tidur", "Diperanakkan"], a: 2 },
+            { q: "Sikap kita saat membaca Al-Qur'an harus...", options: ["Bercanda", "Sopan dan Tartil", "Berlari"], a: 1 },
+            { q: "Sebelum membaca Al-Qur'an, kita harus membaca...", options: ["Hamdalah", "Ta'awudz dan Basmalah", "Takbir"], a: 1 },
+            { q: "Orang yang rajin membaca Al-Qur'an akan mendapat...", options: ["Hadiah", "Pahala", "Hukuman"], a: 1 },
+            { q: "Al-Qur'an diturunkan kepada Nabi...", options: ["Adam as", "Musa as", "Muhammad saw"], a: 2 },
+            { q: "Huruf hijaiah yang dibaca 'Ba' jika diberi kasrah menjadi...", options: ["Bi", "Bu", "Ban"], a: 0 },
+            { q: "Huruf 'Mim' jika diberi fathatain dibaca...", options: ["Man", "Min", "Mun"], a: 0 },
+            { q: "Surah yang sering kita baca dalam shalat selain Al-Fatihah adalah...", options: ["Al-Ikhlas", "Buku Cerita", "Koran"], a: 0 }
+        ],
+        bab7: [
+            { q: "Agama Islam mengajarkan kita untuk saling...", options: ["Membenci", "Menyayangi", "Mengejek"], a: 1 },
+            { q: "Nama-nama Allah yang baik dan indah disebut...", options: ["Asmaulhusna", "Al-Qur'an", "Malaikat"], a: 0 },
+            { q: "Ar-Rahman artinya Allah Maha...", options: ["Pengasih", "Penyayang", "Mengetahui"], a: 0 },
+            { q: "Ar-Rahim artinya Allah Maha...", options: ["Pengasih", "Mendengar", "Penyayang"], a: 2 },
+            { q: "Allah mengasihi semua makhluk ciptaan-Nya di...", options: ["Surga saja", "Dunia", "Neraka"], a: 1 },
+            { q: "Bukti kasih sayang Allah kepada kita adalah diberikan...", options: ["Hukuman", "Kesehatan dan Rezeki", "Musuh"], a: 1 },
+            { q: "Nabi yang menjadi teladan kasih sayang bagi seluruh alam adalah Nabi...", options: ["Musa as", "Isa as", "Muhammad saw"], a: 2 },
+            { q: "Nabi Muhammad saw sangat menyayangi...", options: ["Orang kaya saja", "Anak-anak yatim", "Orang jahat"], a: 1 },
+            { q: "Jika melihat teman yang terjatuh, sikap kita seharusnya...", options: ["Menertawakan", "Meninggalkan", "Menolongnya"], a: 2 },
+            { q: "Kepada hewan dan tumbuhan kita juga harus...", options: ["Menyakiti", "Menyayangi", "Membiarkan"], a: 1 },
+            { q: "Cara menyayangi tumbuhan adalah dengan rajin...", options: ["Memetik daunnya", "Menyiramnya", "Menginjaknya"], a: 1 },
+            { q: "Cara menyayangi hewan peliharaan adalah dengan memberinya...", options: ["Batu", "Pukulan", "Makan dan minum"], a: 2 },
+            { q: "Kasih sayang di rumah dapat ditunjukkan dengan...", options: ["Membentak ibu", "Membantu orang tua", "Bertengkar dengan adik"], a: 1 },
+            { q: "Jika kita berbuat salah kepada teman, kita harus segera meminta...", options: ["Uang", "Maaf", "Makan"], a: 1 },
+            { q: "Anak yang penyayang akan memiliki banyak...", options: ["Teman", "Musuh", "Utang"], a: 0 },
+            { q: "Nabi Muhammad saw tidak pernah membalas kejahatan dengan...", options: ["Kebaikan", "Kejahatan/Kemarahan", "Senyuman"], a: 1 },
+            { q: "Kepada kakek dan nenek kita harus bersikap...", options: ["Sopan dan sayang", "Kasar", "Acuh tak acuh"], a: 0 },
+            { q: "Orang yang menyayangi di bumi akan disayangi oleh yang di...", options: ["Langit (Allah/Malaikat)", "Laut", "Gunung"], a: 0 },
+            { q: "Membagikan makanan kepada tetangga adalah contoh sifat...", options: ["Kikir", "Sombong", "Penyayang/Dermawan"], a: 2 },
+            { q: "Sebagai anak muslim kita tidak boleh suka...", options: ["Berbagi", "Bertengkar", "Mengaji"], a: 1 },
+            { q: "Saat adik sedang menangis, sikap sayang kakak adalah...", options: ["Menghiburnya", "Memarahinya", "Meninggalkannya"], a: 0 },
+            { q: "Kata 'Bismillahirrahmanirrahim' berisi dua nama Allah yaitu...", options: ["Sami dan Basir", "Rahman dan Rahim", "Ahad dan Shamad"], a: 1 },
+            { q: "Menyayangi diri sendiri dilakukan dengan cara...", options: ["Mandi dan sikat gigi teratur", "Malas makan", "Tidur larut malam"], a: 0 },
+            { q: "Nabi Muhammad saw selalu memberikan... bila bertemu teman.", options: ["Pukulan", "Senyum dan Salam", "Uang"], a: 1 },
+            { q: "Allah sangat mencintai anak yang bersikap...", options: ["Kasar", "Lemah Lembut/Penyayang", "Sombong"], a: 1 }
+        ],
+        bab8: [
+            { q: "Jika kita menerima bantuan dari orang lain, kita harus mengucapkan...", options: ["Maaf", "Permisi", "Terima kasih"], a: 2 },
+            { q: "Berterima kasih kepada Allah dilakukan dengan mengucapkan...", options: ["Astaghfirullah", "Alhamdulillah", "Bismillah"], a: 1 },
+            { q: "Orang yang suka berterima kasih disebut orang yang pandai...", options: ["Bersyukur", "Mengeluh", "Berbohong"], a: 0 },
+            { q: "Jika ibu memasakkan makanan, kita mengucapkan...", options: ["Sama-sama", "Terima kasih bu", "Terserah"], a: 1 },
+            { q: "Ucapan terima kasih dalam bahasa Arab yang baik adalah...", options: ["Jazakallah", "Subhanallah", "Allahu Akbar"], a: 0 },
+            { q: "Dengan berterima kasih, hati kita akan terasa...", options: ["Sedih", "Marah", "Senang"], a: 2 },
+            { q: "Disiplin artinya... kepada aturan.", options: ["Taat dan Patuh", "Melanggar", "Biasa saja"], a: 0 },
+            { q: "Contoh sikap disiplin di pagi hari adalah...", options: ["Bangun kesiangan", "Bangun pagi tepat waktu", "Menangis"], a: 1 },
+            { q: "Anak yang disiplin tidak akan... datang ke sekolah.", options: ["Cepat", "Rajin", "Terlambat"], a: 2 },
+            { q: "Setelah selesai bermain, anak yang disiplin akan...", options: ["Membiarkan berantakan", "Merapikan mainannya", "Menyuruh ibu merapikan"], a: 1 },
+            { q: "Disiplin dalam beribadah contohnya adalah...", options: ["Shalat tepat waktu", "Malas shalat", "Bermain saat mengaji"], a: 0 },
+            { q: "Bila guru sedang menerangkan pelajaran, murid yang disiplin akan...", options: ["Bermain sendiri", "Mendengarkan dengan baik", "Tidur"], a: 1 },
+            { q: "Disiplin saat makan artinya mencuci tangan...", options: ["Sebelum dan sesudah makan", "Saat tidur", "Saat mandi"], a: 0 },
+            { q: "Belajar setiap hari meskipun tidak ada PR adalah contoh sikap...", options: ["Pemalas", "Disiplin belajar", "Biasa saja"], a: 1 },
+            { q: "Anak yang disiplin akan lebih mudah mencapai...", options: ["Kegagalan", "Kesulitan", "Cita-cita"], a: 2 },
+            { q: "Saat di jalan raya, disiplin mematuhi...", options: ["Rambu lalu lintas", "Pohon", "Teman"], a: 0 },
+            { q: "Bila diberi pinjaman pensil oleh teman, setelah selesai harus...", options: ["Dibuang", "Dikembalikan & bilang terima kasih", "Disembunyikan"], a: 1 },
+            { q: "Tidur terlalu malam membuat kita menjadi tidak disiplin saat...", options: ["Bermain", "Bangun pagi", "Makan"], a: 1 },
+            { q: "Allah SWT menyukai orang-orang yang...", options: ["Disiplin dan teratur", "Pemalas", "Suka berbohong"], a: 0 },
+            { q: "Membuang sampah pada tempatnya adalah disiplin menjaga...", options: ["Kebersihan", "Kekayaan", "Kemarahan"], a: 0 },
+            { q: "Mengucapkan 'Alhamdulillah' artinya segala... bagi Allah.", options: ["Puji", "Hukuman", "Harta"], a: 0 },
+            { q: "Selain berterima kasih, sikap baik lainnya adalah membalas kebaikan dengan...", options: ["Ejekan", "Doa dan kebaikan lagi", "Diam saja"], a: 1 },
+            { q: "Antre saat membeli jajan di kantin adalah contoh perilaku...", options: ["Kasar", "Marah", "Disiplin/Tertib"], a: 2 },
+            { q: "Orang tua akan merasa... jika anaknya disiplin.", options: ["Sedih", "Bangga", "Marah"], a: 1 },
+            { q: "Berterima kasih membuat hubungan kita dengan teman menjadi...", options: ["Bermusuhan", "Semakin rukun", "Menjauh"], a: 1 }
+        ]
+    };
+
+    // --- STATE APLIKASI KUIS & GAME ---
+    let idBabTerpilih = '';
+    let namaBabTerpilih = '';
+    let dataSiswa = { nama: "", sekolah: "", kelas: "" };
+    let jumlahSoalPilihan = 0;
+    let soalAktif = []; 
+    let jawabanSiswa = []; 
+    let benar = 0;
+    let salah = 0;
+    let soalTerjawab = 0;
+    let indeksSoalSedangDibuka = -1;
+
+    // --- SNAKE GAME LOGIC (STEP-BY-STEP) ---
+    const canvas = document.getElementById('snake-canvas');
+    const ctx = canvas.getContext('2d');
+    const boxSize = 40; // Diperbesar dari 20 menjadi 40 agar ulat dan apel jauh lebih besar
+    const totalGrids = 400 / boxSize;
+    let snake = [];
+    let food = {};
+    let direction = 'RIGHT';
+    let isPaused = false;
+
+    // Load Gambar Ulat Lucu
+    const ulatHeadImg = new Image();
+    ulatHeadImg.src = 'https://iili.io/BI8OLga.png'; 
+
+    function showScreen(screenId) {
+        const screens = ['screen-home', 'screen-materi', 'screen-pilih-bab', 'screen-form-kuis', 'screen-game', 'screen-hasil'];
+        screens.forEach(id => document.getElementById(id).classList.add('hidden-screen'));
+        document.getElementById(screenId).classList.remove('hidden-screen');
+    }
+
+    function akhiriKuis() { 
+        document.getElementById('modal-konfirmasi').classList.remove('hidden-screen');
+        isPaused = true; 
+    }
+    
+    function tutupKonfirmasi() { 
+        document.getElementById('modal-konfirmasi').classList.add('hidden-screen');
+        isPaused = false;
+    }
+    
+    function konfirmasiBerhenti() {
+        tutupKonfirmasi();
+        showScreen('screen-home');
+    }
+
+    function lanjutKeForm(idBab, namaBab) {
+        idBabTerpilih = idBab;
+        namaBabTerpilih = namaBab;
+        document.getElementById('label-bab-terpilih').innerText = `Materi Uji: ${namaBabTerpilih}`;
+        showScreen('screen-form-kuis');
+    }
+
+    function acakArray(array) {
+        let arr = [...array];
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    function mulaiKuis() {
+        const nama = document.getElementById('input-nama').value.trim();
+        const sekolah = document.getElementById('input-sekolah').value.trim();
+        const kelas = document.getElementById('input-kelas').value.trim();
+        const jumlah = parseInt(document.getElementById('input-jumlah').value);
+
+        if(!nama || !sekolah || !kelas) {
+            alert("Harap lengkapi Nama, Sekolah, dan Kelas terlebih dahulu.");
+            return;
+        }
+
+        dataSiswa = { nama, sekolah, kelas };
+        jumlahSoalPilihan = jumlah;
+        benar = 0; salah = 0; soalTerjawab = 0;
+        jawabanSiswa = [];
+
+        // Acak Soal
+        soalAktif = acakArray(bankSoal[idBabTerpilih]).slice(0, jumlahSoalPilihan);
+
+        updateProgress();
+        showScreen('screen-game');
+        
+        // Mulai Game Ulat
+        initSnakeGame();
+    }
+
+    // --- ULAT GAME ENGINE (TURN-BASED) ---
+    function initSnakeGame() {
+        // Posisi awal ulat (Hanya 1 Kepala saja)
+        snake = [
+            { x: 5 * boxSize, y: 5 * boxSize } // Kepala
+        ];
+        direction = 'RIGHT';
+        isPaused = false;
+        
+        spawnFood();
+        drawSnakeGame(); // Hanya gambar awal, tidak ada interval yang berjalan terus
+    }
+
+    function spawnFood() {
+        food = {
+            x: Math.floor(Math.random() * totalGrids) * boxSize,
+            y: Math.floor(Math.random() * totalGrids) * boxSize
+        };
+        // Cegah apel muncul di badan ulat
+        for (let i = 0; i < snake.length; i++) {
+            if (snake[i].x === food.x && snake[i].y === food.y) {
+                spawnFood();
+            }
+        }
+    }
+
+    // Kontrol Keyboard (Laptop)
+    document.addEventListener("keydown", event => {
+        if (event.key === "ArrowLeft") { event.preventDefault(); moveSnake("LEFT"); }
+        else if (event.key === "ArrowUp") { event.preventDefault(); moveSnake("UP"); }
+        else if (event.key === "ArrowRight") { event.preventDefault(); moveSnake("RIGHT"); }
+        else if (event.key === "ArrowDown") { event.preventDefault(); moveSnake("DOWN"); }
+    });
+
+    // Logika Pergerakan Satu Langkah (Turn-Based)
+    function moveSnake(newDir) {
+        if(isPaused) return;
+
+        // Cegah ulat mundur nabrak badannya sendiri jika panjangnya > 1
+        if(snake.length > 1) {
+            if(newDir === "LEFT" && direction === "RIGHT") return;
+            if(newDir === "UP" && direction === "DOWN") return;
+            if(newDir === "RIGHT" && direction === "LEFT") return;
+            if(newDir === "DOWN" && direction === "UP") return;
+        }
+
+        direction = newDir;
+
+        let snakeX = snake[0].x;
+        let snakeY = snake[0].y;
+
+        if(direction === "LEFT") snakeX -= boxSize;
+        if(direction === "UP") snakeY -= boxSize;
+        if(direction === "RIGHT") snakeX += boxSize;
+        if(direction === "DOWN") snakeY += boxSize;
+
+        // Kid Friendly: Ulat tembus tembok layar (Wrap-around)
+        if(snakeX >= canvas.width) snakeX = 0;
+        if(snakeX < 0) snakeX = canvas.width - boxSize;
+        if(snakeY >= canvas.height) snakeY = 0;
+        if(snakeY < 0) snakeY = canvas.height - boxSize;
+
+        let newHead = { x: snakeX, y: snakeY };
+
+        // Cek jika makan apel
+        if(snakeX === food.x && snakeY === food.y) {
+            // Ulat makan apel
+            isPaused = true;
+            bukaModalSoal(soalTerjawab);
+            // Karena kita tidak ingin ulatnya memanjang, tetap hapus ekor bayangannya
+            snake.pop();
+        } else {
+            // Hapus ekor jika tidak makan apel
+            snake.pop();
+        }
+
+        snake.unshift(newHead); // Update posisi kepala baru
+        drawSnakeGame(); // Gambar ulang frame
+    }
+
+    function drawSnakeGame() {
+        // Bersihkan canvas agar background CSS yang rumputnya kelihatan
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Gambar Apel (Makanan) - Diperbesar
+        ctx.font = "32px Arial";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("🍎", food.x + boxSize/2, food.y + boxSize/2 + 2);
+
+        // Gambar Ulat (Hanya Kepala saja, lingkaran dihapus)
+        for(let i = 0; i < snake.length; i++) {
+            if (i === 0) {
+                // GAMBAR KEPALA ULAT (Pakai Emoji/Gambar Eksternal)
+                ctx.save();
+                ctx.translate(snake[i].x + boxSize/2, snake[i].y + boxSize/2);
+                
+                // Rotasi gambar kepala berdasarkan arah jalan
+                if(direction === "RIGHT") { ctx.scale(-1, 1); } // Gambar asli ulat hadap kiri, jadi kita balik
+                else if(direction === "UP") { ctx.rotate(Math.PI / 2); }
+                else if(direction === "DOWN") { ctx.rotate(-Math.PI / 2); }
+                
+                // Ukuran kepala ulat dibuat lebih besar agar terlihat jelas
+                ctx.drawImage(ulatHeadImg, -boxSize/2 - 8, -boxSize/2 - 8, boxSize + 16, boxSize + 16);
+                ctx.restore();
+            }
+        }
+    }
+
+    // --- LOGIKA MODAL SOAL KUIS ---
+    function bukaModalSoal(index) {
+        const data = soalAktif[index];
+        indeksSoalSedangDibuka = index;
+        
+        document.getElementById('indikator-soal').innerText = `Soal ${soalTerjawab + 1} dari ${jumlahSoalPilihan}`;
+        document.getElementById('teks-soal').innerText = data.q;
+        
+        const areaOpsi = document.getElementById('opsi-jawaban');
+        areaOpsi.innerHTML = '';
+
+        data.options.forEach((opsi, i) => {
+            const btn = document.createElement('button');
+            btn.className = "w-full text-left bg-blue-50 hover:bg-blue-100 border-2 border-blue-200 hover:border-blue-500 p-4 md:p-5 rounded-2xl text-lg md:text-xl font-bold text-blue-900 transition cursor-pointer shadow-sm transform hover:-translate-y-1";
+            btn.innerText = opsi;
+            btn.onclick = () => pilihJawaban(i);
+            areaOpsi.appendChild(btn);
+        });
+
+        document.getElementById('modal-soal').classList.remove('hidden-screen');
+    }
+
+    function pilihJawaban(indexPilihan) {
+        const data = soalAktif[indeksSoalSedangDibuka];
+        const isBenar = (indexPilihan === data.a);
+        const opsiButtons = document.getElementById('opsi-jawaban').children;
+
+        // Kunci tombol agar tidak bisa ditekan dua kali
+        for(let i = 0; i < opsiButtons.length; i++) {
+            opsiButtons[i].disabled = true;
+            opsiButtons[i].classList.remove('hover:bg-blue-100', 'hover:border-blue-500', 'cursor-pointer', 'transform', 'hover:-translate-y-1');
+            opsiButtons[i].classList.add('cursor-not-allowed', 'opacity-90');
+        }
+        
+        if(isBenar) {
+            benar++;
+            opsiButtons[indexPilihan].classList.remove('bg-blue-50', 'border-blue-200', 'text-blue-900');
+            opsiButtons[indexPilihan].classList.add('bg-green-500', 'border-green-600', 'text-white', 'shadow-lg');
+        } else {
+            salah++;
+            opsiButtons[indexPilihan].classList.remove('bg-blue-50', 'border-blue-200', 'text-blue-900');
+            opsiButtons[indexPilihan].classList.add('bg-red-500', 'border-red-600', 'text-white');
+            
+            // Tunjukkan jawaban yang benar
+            opsiButtons[data.a].classList.remove('bg-blue-50', 'border-blue-200', 'text-blue-900');
+            opsiButtons[data.a].classList.add('bg-green-500', 'border-green-600', 'text-white', 'shadow-lg');
+        }
+
+        jawabanSiswa.push({
+            soal: data.q, jawabanBenar: data.options[data.a],
+            jawabanSiswa: data.options[indexPilihan], status: isBenar ? "Benar" : "Salah"
+        });
+
+        soalTerjawab++;
+        updateProgress();
+        
+        // Jeda 1.5 detik untuk melihat jawaban yang benar/salah
+        setTimeout(() => {
+            document.getElementById('modal-soal').classList.add('hidden-screen');
+            
+            if(soalTerjawab >= jumlahSoalPilihan) {
+                setTimeout(kalkulasiHasil, 300);
+            } else {
+                // Munculkan apel baru, tampilkan ulang gamenya
+                spawnFood();
+                isPaused = false;
+                drawSnakeGame();
+            }
+        }, 1500);
+    }
+
+    function updateProgress() {
+        document.getElementById('progress-text').innerText = `${soalTerjawab} / ${jumlahSoalPilihan}`;
+    }
+
+    function kalkulasiHasil() {
+        let nilai = 0;
+        if (jumlahSoalPilihan === 15) { nilai = Math.round((benar * 20) / 3); } 
+        else if (jumlahSoalPilihan === 20) { nilai = benar * 5; } 
+        else if (jumlahSoalPilihan === 25) { nilai = benar * 4; }
+
+        document.getElementById('hasil-nama').innerText = dataSiswa.nama;
+        document.getElementById('hasil-bab').innerText = `Materi Uji: ${namaBabTerpilih}`;
+        document.getElementById('hasil-benar').innerText = benar;
+        document.getElementById('hasil-salah').innerText = salah;
+        document.getElementById('hasil-nilai').innerText = nilai;
+
+        dataSiswa.nilaiAkhir = nilai;
+        showScreen('screen-hasil');
+    }
+
+    // --- FITUR DOWNLOAD MS. WORD ---
+    function downloadWord() {
+        const header = `
+            <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+            <head><meta charset='utf-8'><title>Hasil Evaluasi Belajar</title>
+            <style>
+                body { font-family: 'Arial', sans-serif; font-size: 12pt; }
+                h2 { text-align: center; color: #1e3a8a; margin-bottom: 5px; }
+                h3.subtitle { text-align: center; color: #555; margin-top: 0; font-size: 14pt; }
+                table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+                th, td { border: 1px solid #000; padding: 8px; text-align: left; }
+                th { background-color: #e2e8f0; }
+                .text-center { text-align: center; }
+                .benar { color: green; font-weight: bold; }
+                .salah { color: red; font-weight: bold; }
+            </style>
+            </head><body>
+        `;
+
+        const biodata = `
+            <h2>HASIL EVALUASI PEMBELAJARAN PAI - KELAS 1</h2>
+            <h3 class="subtitle">${namaBabTerpilih}</h3>
+            <table>
+                <tr><th width="30%">Nama Lengkap</th><td>${dataSiswa.nama}</td></tr>
+                <tr><th>Asal Sekolah</th><td>${dataSiswa.sekolah}</td></tr>
+                <tr><th>Kelas</th><td>${dataSiswa.kelas}</td></tr>
+            </table>
+        `;
+
+        const rangkuman = `
+            <h3>Rangkuman Nilai</h3>
+            <table>
+                <tr>
+                    <th class="text-center">Total Soal</th>
+                    <th class="text-center">Jawaban Benar</th>
+                    <th class="text-center">Jawaban Salah</th>
+                    <th class="text-center">NILAI AKHIR</th>
+                </tr>
+                <tr>
+                    <td class="text-center">${jumlahSoalPilihan}</td>
+                    <td class="text-center">${benar}</td>
+                    <td class="text-center">${salah}</td>
+                    <td class="text-center" style="font-size: 16pt; font-weight: bold;">${dataSiswa.nilaiAkhir}</td>
+                </tr>
+            </table>
+        `;
+
+        let rincianTr = '';
+        jawabanSiswa.forEach((item, index) => {
+            const colorClass = item.status === "Benar" ? "benar" : "salah";
+            rincianTr += `
+                <tr>
+                    <td class="text-center">${index + 1}</td>
+                    <td>${item.soal}</td>
+                    <td>${item.jawabanBenar}</td>
+                    <td>${item.jawabanSiswa}</td>
+                    <td class="text-center ${colorClass}">${item.status}</td>
+                </tr>
+            `;
+        });
+
+        const rincian = `
+            <h3>Rincian Jawaban</h3>
+            <table>
+                <tr>
+                    <th width="5%" class="text-center">No</th>
+                    <th width="45%">Soal</th>
+                    <th width="20%">Jawaban Benar</th>
+                    <th width="20%">Jawaban Siswa</th>
+                    <th width="10%" class="text-center">Status</th>
+                </tr>
+                ${rincianTr}
+            </table>
+        `;
+
+        const footer = `</body></html>`;
+        const htmlWord = header + biodata + rangkuman + rincian + footer;
+
+        const blob = new Blob(['\ufeff', htmlWord], { type: 'application/msword' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `Nilai_PAI_${namaBabTerpilih.replace(/[^a-zA-Z0-9]/g, '_')}_${dataSiswa.nama.replace(/\s+/g, '_')}.doc`;
+        document.body.appendChild(link);
+        link.click();
+        
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+    }
+
+    // Paksa gambar agar di-load di awal aplikasi
+    window.onload = function() {
+        ulatHeadImg.src = 'https://iili.io/BI8OLga.png';
+    };
+</script>
+
+</body>
+</html>
